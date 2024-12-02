@@ -34,3 +34,46 @@ Will return
 - use as Array.from(client.aqua.nodeMap.values())
 - Will return evertything from Node,
 - Example usage: nodes.map((node) => console.log(node.stats.players)
+
+
+--------
+
+Extra:
+Stats return:
+```js
+        {
+            players: 0,
+            playingPlayers: 0,
+            uptime: 0,
+            memory: {
+                free: 0,
+                used: 0,
+                allocated: 0,
+                reservable: 0,
+            },
+            cpu: {
+                cores: 0,
+                systemLoad: 0,
+                lavalinkLoad: 0,
+            },
+            frameStats: {
+                sent: 0,
+                nulled: 0,
+                deficit: 0,
+            },
+        };
+```
+-----
+Info returns:
+```js
+{
+buildTime: 0,
+filters,
+git,
+jvm,
+lavaplayer,
+plugins,
+sourceManagers,
+version
+}
+```
