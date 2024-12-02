@@ -5,7 +5,7 @@
 - **identifier**: string;          // Unique identifier for the track
 - **isSeekable**: boolean;         // Indicates if the track can be seeked
 - **author**: string;              // Author or artist of the track
-- **length**: number;              // Length of the track in seconds
+- **length**: number;              // Length of the track in MS
 - **isStream**: boolean;           // Indicates if the track is a live stream
 - **position**: number;            // Current playback position in the track
 - **title**: string;               // Title of the track
