@@ -14,6 +14,6 @@
 - **.at(index)**: Retrieves the track at the specified index in the queue.
 - **.dequeue()**: Removes the first track from the queue (similar to remove).
 - **.isEmpty()**: Checks if the queue is empty (returns true/false).
-- **.addMultiple(tracks)**: Adds multiple tracks to the queue at once.
+- **.enqueue(track)**: Re-add the track.
 
 ---
