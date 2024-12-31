@@ -46,4 +46,10 @@
   
 - **.disconnect()**: Disconnects the player from the voice channel.
 
----
+- **.skip()**: Skips the current track and plays the next track in the queue.
+  
+- **.getQueue()**: Retrieves the current queue of tracks that are scheduled to be played after the current track.
+  
+- **.shuffle()**: Shuffles the current queue, randomly rearranging the order of the tracks.
+  
+- **.replay()**: Replays the currently playing track from the beginning. If the loop mode is 'track', it will replay the track continuously until stopped.
