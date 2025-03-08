@@ -1,134 +1,212 @@
-# This the events area of AquaLink (wow so cool)
-### trackStart - Starts when playing
-* player - the player that started playing the track.
-* track - the track that started playing.
-* payload - the payload that was sent with the track.
+# Aqua Events Documentation
 
----
+## Track-Related Events
+
+### trackStart
+Emitted when a track begins playback.
+```js
+aqua.on('trackStart', (player, track, payload) => {
+  console.log(`Now playing: ${track.title}`);
+});
+```
+**Parameters:**
+- **player**: The player instance that started the track
+- **track**: The track object that started playing
+- **payload**: Additional data from the Lavalink node
 
 ### trackChange
-Triggered when the currently playing track changes.
-
+Emitted when the player switches to a different track.
+```js
+aqua.on('trackChange', (player, newTrack, previousTrack) => {
+  console.log(`Changed from ${previousTrack.title} to ${newTrack.title}`);
+});
+```
 **Parameters:**
-- **player**: The player that changed the track.
-- **newTrack**: The track that has started playing after the change.
-- **previousTrack**: The track that was playing before the change.
-
----
+- **player**: The player instance
+- **newTrack**: The newly playing track object
+- **previousTrack**: The previously playing track object
 
 ### trackEnd
-Fired when a track finishes playing.
-
+Emitted when a track finishes playing.
+```js
+aqua.on('trackEnd', (player, track, payload) => {
+  console.log(`Finished playing: ${track.title}`);
+});
+```
 **Parameters:**
-- **player**: The player whose track has ended.
-- **track**: The track that has ended.
-- **payload**: The payload associated with the end of the track, if any (e.g., duration, stop reason).
-
----
+- **player**: The player instance
+- **track**: The track that finished playing
+- **payload**: Contains data such as reason (FINISHED, REPLACED, etc.)
 
 ### trackError
-Triggered when there is an error during track playback.
-
+Emitted when a track encounters a playback error.
+```js
+aqua.on('trackError', (player, track, error) => {
+  console.error(`Error playing ${track.title}: ${error}`);
+});
+```
 **Parameters:**
-- **player**: The player that encountered the error.
-- **track**: The track that was playing when the error occurred.
-- **error**: A description of the error that occurred.
-
----
+- **player**: The player instance
+- **track**: The track that experienced an error
+- **error**: Error details from Lavalink
 
 ### trackStuck
-Fired when a track becomes unresponsive (stuck) during playback.
-
+Emitted when a track becomes unresponsive during playback.
+```js
+aqua.on('trackStuck', (player, track) => {
+  console.warn(`Track ${track.title} is stuck, attempting recovery...`);
+});
+```
 **Parameters:**
-- **player**: The player whose track is stuck.
-- **track**: The track that is stuck.
----
+- **player**: The player instance
+- **track**: The stuck track
+
+## Connection Events
 
 ### socketClosed
-Indicates that a socket connection has been closed.
-
+Emitted when the WebSocket connection to Discord voice closes.
+```js
+aqua.on('socketClosed', (player, reason) => {
+  console.log(`Voice connection closed: ${reason}`);
+});
+```
 **Parameters:**
-- **player**: The player associated with the socket connection.
-- **reason**: The reason for the socket closure (e.g., user action, timeout).
+- **player**: The player instance
+- **reason**: Reason for the socket closure (provided by Discord)
 
----
-
-### debug
-A general-purpose event for debug messages.
-
-**Parameters:**
-- **message**: The debug message being logged.
-
----
+## Player Events
 
 ### playerLeave
-Triggered when a player leaves the session.
-
+Emitted when a player leaves a voice channel.
+```js
+aqua.on('playerLeave', (player, sessionId) => {
+  console.log(`Player left voice channel in guild ${player.guildId}`);
+});
+```
 **Parameters:**
-- **player**: The player that has left.
-- **sessionId**: The ID of the session from which the player has left.
-
----
+- **player**: The player instance
+- **sessionId**: The voice session ID
 
 ### playerDestroy
-Fired when a player is completely removed from the system.
-
+Emitted when a player instance is destroyed.
+```js
+aqua.on('playerDestroy', (player, reason) => {
+  console.log(`Player in guild ${player.guildId} was destroyed: ${reason}`);
+});
+```
 **Parameters:**
-- **player**: The player that has been destroyed.
-- **reason**: The reason for the player destruction.
-
----
+- **player**: The player instance being destroyed
+- **reason**: Reason for destruction (if provided)
 
 ### playerMove
-Indicates that a player has changed their position within the system (e.g., moved to a different queue or playlist).
-
+Emitted when a user moves the bot between voice channels.
+```js
+aqua.on('playerMove', (player, previousPosition, newPosition) => {
+  console.log(`Moved from channel ${previousPosition} to ${newPosition}`);
+});
+```
 **Parameters:**
-- **player**: The player who has moved.
-- **previousPosition**: The player's previous position.
-- **newPosition**: The player's new position.
+- **player**: The player instance
+- **previousPosition**: Previous voice channel ID
+- **newPosition**: New voice channel ID
 
----
+## Node Events
 
 ### nodeError
-Triggered when an error occurs at the node level.
-
+Emitted when a Lavalink node encounters an error.
+```js
+aqua.on('nodeError', (node, error) => {
+  console.error(`Node ${node.options.name || node.options.host} error: ${error}`);
+});
+```
 **Parameters:**
-- **node**: The ID of the node where the error occurred.
-- **error**: A description of the error.
-
----
+- **node**: The node instance
+- **error**: Error details
 
 ### nodeConnect
-Fired when a node successfully connects to the system.
-
+Emitted when a Lavalink node successfully connects.
+```js
+aqua.on('nodeConnect', (node) => {
+  console.log(`Node ${node.options.name || node.options.host} connected`);
+});
+```
 **Parameters:**
-- **node**: The ID of the node that has connected.
-
----
+- **node**: The connected node instance
 
 ### nodeDisconnect
-Triggered when a node disconnects from the system.
-
+Emitted when a Lavalink node disconnects.
+```js
+aqua.on('nodeDisconnect', (node, reason) => {
+  console.log(`Node ${node.options.name || node.options.host} disconnected: ${reason}`);
+});
+```
 **Parameters:**
-- **node**: The ID of the node that has disconnected.
-- **reason**: The reason for the disconnection.
-
----
+- **node**: The disconnected node instance
+- **reason**: Reason for disconnection
 
 ### nodeReconnect
-Fired when a node reconnects to the system after a disconnection.
-
+Emitted when a Lavalink node attempts to reconnect.
+```js
+aqua.on('nodeReconnect', (node) => {
+  console.log(`Node ${node.options.name || node.options.host} is reconnecting...`);
+});
+```
 **Parameters:**
-- **node**: The ID of the node that has reconnected.
-
----
+- **node**: The node instance attempting to reconnect
 
 ### nodeDestroy
-Indicates that a node has been completely removed from the system.
-
+Emitted when a Lavalink node is destroyed.
+```js
+aqua.on('nodeDestroy', (node, reason) => {
+  console.log(`Node ${node.options.name || node.options.host} was destroyed: ${reason}`);
+});
+```
 **Parameters:**
-- **node**: The ID of the node that has been destroyed.
-- **reason**: The reason for the node destruction.
+- **node**: The node instance being destroyed
+- **reason**: Reason for destruction (if provided)
 
----
+## Debug Events
 
+### debug
+Emitted for debugging purposes with detailed information.
+```js
+aqua.on('debug', (message) => {
+  console.debug(`[Aqua Debug] ${message}`);
+});
+```
+**Parameters:**
+- **message**: Debug information
+
+## Usage Example
+
+```js
+const player = aqua.createConnection({
+  guildId: interaction.guildId,
+  voiceChannel: interaction.member.voice.channel.id
+});
+
+// Track events
+aqua.on('trackStart', (player, track) => {
+  interaction.channel.send(`🎵 Now playing: **${track.title}**`);
+});
+
+aqua.on('trackEnd', (player, track) => {
+  if (player.queue.size === 0) {
+    interaction.channel.send('Queue ended, leaving voice channel');
+  }
+});
+
+aqua.on('trackError', (player, track, error) => {
+  interaction.channel.send(`❌ Error playing **${track.title}**: ${error}`);
+  player.skip(); // Skip the problematic track
+});
+
+// Node events
+aqua.on('nodeConnect', (node) => {
+  console.log(`Connected to Lavalink node: ${node.options.name || node.options.host}`);
+});
+
+aqua.on('nodeError', (node, error) => {
+  console.error(`Lavalink node error: ${error}`);
+});
+```
