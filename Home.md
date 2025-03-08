@@ -284,7 +284,7 @@ async function cleanup(guildId) {
 AquaLink is used in various Discord music bots, including:  
 
 - 🎵 **[Chippy Music](https://discord.com/oauth2/authorize?client_id=1320583038236754023)** – A high-quality music bot powered by AquaLink.  
-- 🎵 **[Kenium]**(https://discord.com/oauth2/authorize?client_id=1202232935311495209&scope=bot&permissions=0) - An Open Source music bot
+- 🎵 **[Kenium](https://discord.com/oauth2/authorize?client_id=1202232935311495209&scope=bot&permissions=0)** - An Open Source music bot
 
 If you are using AquaLink for your bot, feel free to submit a PR to add it to this list!  
 
