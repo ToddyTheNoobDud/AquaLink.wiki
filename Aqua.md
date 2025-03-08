@@ -82,6 +82,12 @@ Aqua is a Node.js event-based audio player client for Discord that connects to L
   const player = aqua.get("guild123");
   ```
 
+- **search(query, requester, source = this.defaultSearchPlatform)** Simple search system
+  ```js
+      const result = await client.aqua.search(focused, interaction.user);
+      console.log(result) // Will return as result (on resolve would be result.tracks)
+  ```
+
 ### Track Resolution
 - **resolve({ query, source, requester, nodes })**: Searches for tracks or resolves URLs
   ```js
