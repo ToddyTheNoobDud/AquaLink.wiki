@@ -21,6 +21,19 @@ Aqua is a Node.js event-based audio player client for Discord that connects to L
 - **clientId**: Discord client ID
 - **version**: Current Aqua package version
 
+## Supported Sources
+```js
+ *     - "youtube music": "ytmsearch"
+ *     - "youtube": "ytsearch"
+ *     - "spotify": "spsearch"
+ *     - "jiosaavn": "jssearch"
+ *     - "soundcloud": "scsearch"
+ *     - "deezer": "dzsearch"
+ *     - "tidal": "tdsearch"
+ *     - "applemusic": "amsearch"
+ *     - "bandcamp": "bcsearch"
+```
+
 ## Methods
 
 ### Initialization & Setup
