@@ -17,7 +17,35 @@ options | Object | Configuration options for the player
 
 
 <h2>Methods</h2>
-<h3>Playback Control</h3>
+<h3>Connection Methods</h3>
+<h4><code>connect({ guildId, voiceChannel, deaf, mute })</code></h4>
+<p>Connects to a voice channel.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>guildId</code> (String): Guild ID</li>
+<li><code>voiceChannel</code> (String): Voice channel ID</li>
+<li><code>deaf</code> (Boolean, optional): Whether to join as deafened (default: true)</li>
+<li><code>mute</code> (Boolean, optional): Whether to join as muted (default: false)</li>
+</ul>
+<p><strong>Returns:</strong> The player instance for chaining.</p>
+<h4><code>disconnect()</code></h4>
+<p>Disconnects from the voice channel.</p>
+<p><strong>Returns:</strong> The player instance for chaining.</p>
+<h4><code>setTextChannel(channel)</code></h4>
+<p>Sets the text channel ID.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>channel</code> (String): Text channel ID</li>
+</ul>
+<p><strong>Returns:</strong> The player instance for chaining.</p>
+<h4><code>setVoiceChannel(channel)</code></h4>
+<p>Sets and connects to a voice channel.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>channel</code> (String): Voice channel ID</li>
+</ul>
+<p><strong>Returns:</strong> The player instance for chaining.</p>
+<h3>Playback Control Methods</h3>
 <h4><code>play()</code></h4>
 <p>Plays the next track in the queue.</p>
 <p><strong>Returns:</strong> Promise that resolves to the player update result.</p>
@@ -51,21 +79,7 @@ options | Object | Configuration options for the player
 <h4><code>skip()</code></h4>
 <p>Skips the current track and plays the next one.</p>
 <p><strong>Returns:</strong> The player instance for chaining or undefined.</p>
-<h3>Voice Connection</h3>
-<h4><code>connect({ guildId, voiceChannel, deaf, mute })</code></h4>
-<p>Connects to a voice channel.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>guildId</code> (String): Guild ID</li>
-<li><code>voiceChannel</code> (String): Voice channel ID</li>
-<li><code>deaf</code> (Boolean, optional): Whether to join as deafened (default: true)</li>
-<li><code>mute</code> (Boolean, optional): Whether to join as muted (default: false)</li>
-</ul>
-<p><strong>Returns:</strong> The player instance for chaining.</p>
-<h4><code>disconnect()</code></h4>
-<p>Disconnects from the voice channel.</p>
-<p><strong>Returns:</strong> The player instance for chaining.</p>
-<h3>Queue Management</h3>
+<h3>Queue Management Methods</h3>
 <h4><code>getQueue()</code></h4>
 <p>Gets the current queue.</p>
 <p><strong>Returns:</strong> The Queue instance.</p>
@@ -79,7 +93,14 @@ options | Object | Configuration options for the player
 <li><code>mode</code> (String): Loop mode ("none", "track", or "queue")</li>
 </ul>
 <p><strong>Returns:</strong> The player instance for chaining.</p>
-<h3>Track Information</h3>
+<h4><code>setAutoplay(enabled)</code></h4>
+<p>Enables or disables autoplay functionality. When enabled, the player will automatically play similar tracks when the queue is empty.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>enabled</code> (Boolean): Whether to enable or disable autoplay</li>
+</ul>
+<p><strong>Returns:</strong> The player instance for chaining.</p>
+<h3>Track Information Methods</h3>
 <h4><code>lyrics()</code></h4>
 <p>Retrieves lyrics for the current track.</p>
 <p><strong>Returns:</strong> Promise that resolves to lyrics object or null.</p>
@@ -90,22 +111,7 @@ options | Object | Configuration options for the player
 <li><code>query</code> (String): Search query</li>
 </ul>
 <p><strong>Returns:</strong> Promise that resolves to lyrics object or null.</p>
-<h3>Settings</h3>
-<h4><code>setTextChannel(channel)</code></h4>
-<p>Sets the text channel ID.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>channel</code> (String): Text channel ID</li>
-</ul>
-<p><strong>Returns:</strong> The player instance for chaining.</p>
-<h4><code>setVoiceChannel(channel)</code></h4>
-<p>Sets and connects to a voice channel.</p>
-<p><strong>Parameters:</strong></p>
-<ul>
-<li><code>channel</code> (String): Voice channel ID</li>
-</ul>
-<p><strong>Returns:</strong> The player instance for chaining.</p>
-<h3>Data Management</h3>
+<h3>Data Management Methods</h3>
 <h4><code>set(key, value)</code></h4>
 <p>Stores a value with a specified key.</p>
 <p><strong>Parameters:</strong></p>
@@ -131,11 +137,7 @@ options | Object | Configuration options for the player
 <li><code>track</code> (Object): The track to add</li>
 </ul>
 <p><strong>Returns:</strong> Nothing.</p>
-<h3>Event Handling</h3>
-<h4><code>_handlePlayerUpdate({ state })</code></h4>
-<p>Internal method that handles player update events.</p>
-<h4><code>_handleEvent(payload)</code></h4>
-<p>Internal method that delegates events to their appropriate handlers.</p>
+<h3>System Methods</h3>
 <h4><code>updatePlayer(data)</code></h4>
 <p>Sends an update to the audio node.</p>
 <p><strong>Parameters:</strong></p>
@@ -146,6 +148,10 @@ options | Object | Configuration options for the player
 <h4><code>destroy()</code></h4>
 <p>Completely destroys the player instance, disconnecting and cleaning up resources.</p>
 <p><strong>Returns:</strong> The player instance for chaining.</p>
+<h4><code>_handlePlayerUpdate({ state })</code></h4>
+<p>Internal method that handles player update events.</p>
+<h4><code>_handleEvent(payload)</code></h4>
+<p>Internal method that delegates events to their appropriate handlers.</p>
 <h2>Examples</h2>
 <h3>Creating a Player</h3>
 <pre><code class="language-javascript">const player = client.aqua.createConnection({
@@ -154,7 +160,7 @@ options | Object | Configuration options for the player
   voiceChannel: "123456789012345678",
   shouldDeleteMessage: true,
   leaveOnEnd: true
-    });
+});
 </code></pre>
 <h3>Basic Playback Control</h3>
 <pre><code class="language-javascript">// Connect to a voice channel
@@ -193,5 +199,12 @@ player.setLoop('queue');
 
 // Disable loop
 player.setLoop('none');
-</code></pre>
 
+// Enable autoplay
+player.setAutoplay(true);
+
+// Disable autoplay
+player.setAutoplay(false);
+</code></pre></body></html><!--EndFragment-->
+</body>
+</html>
