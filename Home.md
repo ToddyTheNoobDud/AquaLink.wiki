@@ -73,7 +73,7 @@ AquaLink requires voice state updates to maintain connections. Ensure you handle
 ```js
 client.on("raw", (d) => {
     if (![GatewayDispatchEvents.VoiceStateUpdate, GatewayDispatchEvents.VoiceServerUpdate].includes(d.t)) return;
-    client.riffy.updateVoiceState(d);
+    client.aqua.updateVoiceState(d);
 });
 ```
 
@@ -94,9 +94,9 @@ async function connectToChannel(guildId, channelId) {
 
 ```js
 async function playTrack(guildId, track) {
-        let player = client.riffy.players.get(interaction.guildId);
+        let player = client.aqua.players.get(interaction.guildId);
         if (!player) {
-            player = client.riffy.createConnection({
+            player = client.aqua.createConnection({
                 defaultVolume: 65,
                 guildId: interaction.guildId,
                 voiceChannel: interaction.member.voice.channelId,
