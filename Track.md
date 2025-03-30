@@ -21,4 +21,4 @@
 
 -----
 
-Misc: usage normally is track.info.title, etc
+Misc: You can use track.title or track.info.title, you can also use track.thumbnail
